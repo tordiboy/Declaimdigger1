@@ -1,0 +1,101 @@
+{% extends 'restaurant/base.html' %}
+
+{% block content %}
+
+<div class="container py-3">
+
+    <h2 class="fw-bold mb-4 text-center text-md-start">📦 Orders Dashboard</h2>
+
+    <!-- RESPONSIVE TABLE WRAPPER -->
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>User</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+
+                    <td>#{{ order.id }}</td>
+
+                    <td>
+                        <strong>{{ order.user.username }}</strong>
+                    </td>
+
+                    <td class="fw-bold text-success">
+                        ${{ order.total_price }}
+                    </td>
+
+                    <td>
+                        {% if order.status == "pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+
+                        {% elif order.status == "processing" %}
+                            <span class="badge bg-primary">Processing</span>
+
+                        {% else %}
+                            <span class="badge bg-success">Delivered</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <small>{{ order.created }}</small>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'admin_order_detail' order.id %}"
+                           class="btn btn-sm btn-dark">
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- MOBILE IMPROVEMENTS -->
+<style>
+
+    /* Make table scroll smoothly on small devices */
+    .table-responsive {
+        border-radius: 10px;
+        overflow-x: auto;
+    }
+
+    /* Better spacing on mobile */
+    @media (max-width: 768px) {
+
+        h2 {
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        table {
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            padding: 4px 10px;
+            font-size: 0.75rem;
+        }
+    }
+
+</style>
+
+{% endblock %}
